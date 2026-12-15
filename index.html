@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A message, a tennis game, a computer worm · Stochastic Methods</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="deck.css?v=2">
+<script src="vendor/katex/katex.min.js"></script>
+<script src="js/deck.js?v=2"></script>
+<script src="js/world.js?v=2"></script>
+<script src="js/anim-daniil.js?v=2"></script>
+<script src="js/anim-matteo.js?v=2"></script>
+<script src="js/anim-aida.js?v=2"></script>
+</head>
+<body>
+<div id="stage">
+
+<!-- ================================================================ open -->
+<section class="slide title-slide" data-part="">
+  <div class="fig" data-anim="titleThree"></div>
+  <div class="words">
+    <div class="kicker">Stochastic Methods 2026–27 · Autumn Semester Project Presentations</div>
+    <h1>A message, a tennis game, a computer worm</h1>
+    <div class="sub">Daniil Coloscov · Matteo Carrer · Aida Gasanova</div>
+  </div>
+</section>
+
+<!-- ======================================================= Daniil Coloscov -->
+<section class="slide split" data-theme="dan" data-part="Daniil Coloscov · a message between two communities">
+  <div class="kicker">Daniil Coloscov · the question</div>
+  <h2>How long is a message trapped inside one community?</h2>
+  <div class="cols">
+    <div class="fig" data-anim="barbellOne"></div>
+    <div class="side">
+      <p>Two communities, everyone linked inside, one bridge between.</p>
+      <p>At each step the message goes to a random neighbour.</p>
+      <p class="muted">An echo chamber (Cinelli et al., 2021).</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide split" data-theme="dan" data-part="Daniil Coloscov · a message between two communities">
+  <div class="kicker">The model</div>
+  <h2>A simple random walk on a barbell graph</h2>
+  <div class="cols">
+    <div class="fig" data-anim="barbellPi"></div>
+    <div class="side">
+      <div class="tex">P(x,y)=\frac{\mathbf 1\{x\sim y\}}{\deg x}</div>
+      <div class="tex">\pi_v=\frac{\deg v}{2|E|}</div>
+      <p class="muted">One long walk: the time spent at each person settles on <span class="m">\pi</span>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide split" data-theme="dan" data-part="Daniil Coloscov · a message between two communities">
+  <div class="kicker">Crossing time</div>
+  <h2>Five hundred messages leave the same person</h2>
+  <div class="cols">
+    <div class="fig" data-anim="swarm"></div>
+    <div class="side">
+      <div class="tex">T=\min\{n\ge 0: X_n\in B\}</div>
+      <p>Communities of <span class="m">k=8</span>.</p>
+      <p class="muted"><span class="accent">Orange</span>: still inside <span class="m">A</span>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide split" data-theme="dan" data-part="Daniil Coloscov · a message between two communities">
+  <div class="kicker">What the theory predicts</div>
+  <h2>A message stays in its community for k² steps on average</h2>
+  <div class="cols">
+    <div class="fig" data-anim="firstStep"></div>
+    <div class="side">
+      <div class="tex">t_I=1+\tfrac{k-2}{k-1}\,t_I+\tfrac{1}{k-1}\,t_E</div>
+      <div class="tex">t_E=1+\tfrac{k-1}{k}\,t_I</div>
+      <div class="step"><div class="tex">\mathbb E[T]=k^2</div></div>
+      <p class="step muted">Bridge every <span class="m">k</span> steps, crossing with probability <span class="m">1/k</span>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide split" data-theme="dan" data-part="Daniil Coloscov · a message between two communities">
+  <div class="kicker">Simulation against theory</div>
+  <h2>Ten thousand walkers per community size</h2>
+  <div class="cols">
+    <div class="fig" data-anim="crossSim"></div>
+    <div class="side">
+      <p>Every size within two standard errors of <span class="m">k^2</span>.</p>
+      <p class="muted">Below: (simulated − theory) in standard errors.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide split" data-theme="dan" data-part="Daniil Coloscov · a message between two communities">
+  <div class="kicker">Settling · two bridges</div>
+  <h2>The walk settles faster than it crosses</h2>
+  <div class="cols">
+    <div class="fig" data-anim="settle"></div>
+    <div class="side">
+      <div class="tex">\Delta(n)\approx\tfrac12\lambda_\star^{\,n}</div>
+      <p>Below <span class="m">\tfrac14</span> after 7 steps; crossing takes 16.</p>
+      <p class="step"><span class="accent">A second bridge</span> roughly halves the crossing time: 16 → 8.5.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide split" data-theme="dan" data-part="Daniil Coloscov · a message between two communities">
+  <div class="kicker">What was learned</div>
+  <h2>What was learned</h2>
+  <div class="cols">
+    <div class="fig" data-anim="batch"></div>
+    <div class="side">
+      <div class="row"><span class="big">k²</span><span>steps to leave the community</span></div>
+      <div class="row"><span class="big">7</span><span>steps to forget it, for <span class="m">k=4</span></span></div>
+      <div class="row"><span class="big">2×</span><span>faster with a second bridge</span></div>
+      <div class="row"><span class="big accent">4×</span><span>too small: the naive error of one long walk</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================= Matteo Carrer -->
+<section class="slide split" data-theme="matDark" data-part="Matteo Carrer · winning points, winning games">
+  <div class="kicker">Winning points, winning games</div>
+  <h2>If you win 55% of the points, how often do you win the game?</h2>
+  <div class="cols">
+    <div class="fig" data-anim="rally"></div>
+    <div class="side">
+      <p>First to four points, two clear.</p>
+      <p>Every point won independently, <span class="y">p = 0.55</span>.</p>
+      <p class="muted">Klaassen and Magnus (2001): close enough to independent.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide split" data-theme="mat" data-part="Matteo Carrer · winning points, winning games">
+  <div class="kicker">1 · The model</div>
+  <h2>One game of tennis is an absorbing Markov chain</h2>
+  <div class="cols">
+    <div class="fig" data-anim="gameChain"></div>
+    <div class="side">
+      <p><b>18 transient</b> scores, <b>2 absorbing</b>.</p>
+      <p>The only loop is deuce.</p>
+      <div class="tex">P(\text{win}\mid\text{deuce})=\frac{p^2}{p^2+q^2}</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide split" data-theme="mat" data-part="Matteo Carrer · winning points, winning games">
+  <div class="kicker">2 · What the theory predicts</div>
+  <h2>The fundamental matrix answers the question exactly</h2>
+  <div class="cols">
+    <div class="fig" data-anim="fundamental"></div>
+    <div class="side">
+      <div class="tex">N=(I-Q)^{-1}=\sum_{n\ge0}Q^n</div>
+      <div class="tex">P(\text{win})=(NR)_{0\text{–}0,\,\text{won}}</div>
+      <div class="step"><span class="hl">POINT 55% &nbsp;→&nbsp; GAME <span class="y">62.3%</span></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide split" data-theme="mat" data-part="Matteo Carrer · winning points, winning games">
+  <div class="kicker">3 · Simulation against theory</div>
+  <h2>100 000 simulated games per p confirm it</h2>
+  <div class="cols">
+    <div class="fig" data-anim="tennisSim"></div>
+    <div class="side">
+      <p>Ten comparisons, ten <span class="m">z</span>-scores.</p>
+      <p class="muted">They should look like ten draws from <span class="m">N(0,1)</span>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide split" data-theme="mat" data-part="Matteo Carrer · winning points, winning games">
+  <div class="kicker">4 · One level up</div>
+  <h2>A set is the same chain, played with games</h2>
+  <div class="cols">
+    <div class="fig" data-anim="setFlow"></div>
+    <div class="side">
+      <p>Each game won with probability 0.623; a tiebreak at 6–6.</p>
+      <p><b>Theory 0.815</b><br><span class="muted">simulated 0.815 ± 0.001</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="slide split" data-theme="mat" data-part="Matteo Carrer · winning points, winning games">
+  <div class="kicker">4 · One level up</div>
+  <h2>The edge grows again from games to sets</h2>
+  <div class="cols">
+    <div class="fig" data-anim="amplify"></div>
+    <div class="side">
+      <p>Near an even match the edge grows <b>2.5-fold</b>.</p>
+      <p class="step muted">At 50% nothing grows.</p>
+      <div><span class="hl">55% → <span class="y">62.3%</span> → 81.5%</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide split" data-theme="matDark" data-part="Matteo Carrer · winning points, winning games">
+  <div class="kicker">5 · What was learned</div>
+  <h2>What the comparison taught</h2>
+  <div class="cols">
+    <div class="fig" data-anim="odds"></div>
+    <div class="side">
+      <p><b>Two sources:</b> aggregation, and the two-point lead, which squares the odds at deuce.</p>
+      <p><b>One transition function</b> for matrix and simulation: one check of both.</p>
+      <p class="y">A tennis game turns a small edge into a large one.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================= Aida Gasanova -->
+<section class="slide split" data-theme="aidaDark" data-part="Aida Gasanova · will the chain survive its start?">
+  <div class="kicker">Will the chain survive its start?</div>
+  <h2>One infected computer</h2>
+  <div class="h2sub">An outbreak, or will the worm die out on its own?</div>
+  <div class="cols">
+    <div class="fig" data-anim="outbreak"></div>
+    <div class="side">
+      <p>Each infected machine infects Poisson(<span class="m">m</span>) others.</p>
+      <p class="muted">Same <span class="m">m=2.56</span>, two runs.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide split" data-theme="aida" data-part="Aida Gasanova · will the chain survive its start?">
+  <div class="kicker">Even at m = 2</div>
+  <h2>One family in five dies out</h2>
+  <div class="cols">
+    <div class="fig" data-anim="families"></div>
+    <div class="side">
+      <p class="muted">Sixty families, two children each on average.</p>
+      <p class="step">How many children, on average, give a family a 90% chance to survive?<span class="big">2.56</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="slide split" data-theme="aida" data-part="Aida Gasanova · will the chain survive its start?">
+  <div class="kicker">Theory</div>
+  <h2>Extinction is the smallest root</h2>
+  <div class="cols">
+    <div class="fig" data-anim="cobweb"></div>
+    <div class="side">
+      <div class="tex">q=e^{m(q-1)}</div>
+      <p class="muted">Survive with probability 0.9: <span class="m">q=0.1</span>.</p>
+      <div class="tex">m^\ast=\frac{\ln 10}{0.9}\approx 2.558</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide split" data-theme="aida" data-part="Aida Gasanova · will the chain survive its start?">
+  <div class="kicker">One tree, one run</div>
+  <h2>The simulation lands on the theory</h2>
+  <div class="cols">
+    <div class="fig" data-anim="survivalSim"></div>
+    <div class="side">
+<pre>population = 1
+while 0 &lt; population &lt; cap:
+    population = rng.poisson(m * population)
+return population &gt;= cap</pre>
+      <p class="step">Simulated <span class="o">2.552 ± 0.008</span><br>theory 2.558</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide split" data-theme="aida" data-part="Aida Gasanova · will the chain survive its start?">
+  <div class="kicker">The key idea</div>
+  <h2>What matters is whether the chain survives the start</h2>
+  <div class="cols">
+    <div class="fig" data-anim="startRisk"></div>
+    <div class="side">
+      <p>A family dies out only if every branch ends.</p>
+      <p><span class="big">77%</span>of extinctions: the founder has no children.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide split" data-theme="aida" data-part="Aida Gasanova · will the chain survive its start?">
+  <div class="kicker">Limitation</div>
+  <h2>The model is about the start</h2>
+  <div class="cols">
+    <div class="fig" data-anim="saturation"></div>
+    <div class="side">
+      <p>Then saturation: contacts hit machines already infected, and the effective <span class="m">m</span> drops.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide split" data-theme="aidaDark" data-part="Aida Gasanova · will the chain survive its start?">
+  <div class="kicker">Defence</div>
+  <h2>61% of machines patched, and the worm cannot take off</h2>
+  <div class="cols">
+    <div class="fig" data-anim="patch"></div>
+    <div class="side">
+      <div class="tex">v\ \ge\ 1-\frac{1}{m^\ast}\approx 0.61</div>
+      <p class="muted">Each infected machine then passes it on to at most one other, on average.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ close -->
+<section class="slide closing-slide" data-part="">
+  <div class="fig" data-anim="closingThree"></div>
+  <div class="words">
+    <div class="kicker">Three questions, one method</div>
+    <h2>A Markov chain, its exact answer, and a simulation that agrees</h2>
+  </div>
+</section>
+
+<div id="foot"><span>Stochastic Methods 2026–27 · Autumn Semester Project Presentations</span><span id="part"></span><span id="num"></span></div>
+<div id="bar"></div>
+<div id="paused">PAUSED</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,251 @@
+/* Project presentations, 17 December 2026 -- the HTML deck (engine and
+   palette shared with ../recap-html).
+   A fixed 1600x900 stage, scaled to the window. Colour roles are the course
+   palette (Kimono, viz.json); js/deck.js reads the same values from here. */
+
+:root {
+  --ink: #1d2430;
+  --slate: #5b6472;
+  --hair: #dce1e7;
+  --indigo: #1f3a68;
+  --crimson: #b8325a;
+  --green: #3f7d55;
+  --gold: #c79a2c;
+  --plum: #6a4c9c;
+  --night: #111a27;
+  --paper: #ffffff;
+  --serif: "Palatino Linotype", Palatino, "Book Antiqua", "TeX Gyre Pagella", Georgia, serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: #0f1216;
+  overflow: hidden;
+  font-family: var(--serif);
+  color: var(--ink);
+}
+
+#stage {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 1600px; height: 900px;
+  transform-origin: 0 0;
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  padding: 58px 84px 64px;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 260ms ease;
+}
+.slide.on { opacity: 1; pointer-events: auto; }
+
+.kicker {
+  font-size: 23px;
+  font-style: italic;
+  color: var(--slate);
+  margin-bottom: 4px;
+}
+
+h1 {
+  font-size: 76px;
+  font-weight: 700;
+  color: var(--indigo);
+  line-height: 1.05;
+}
+
+h2 {
+  font-size: 46px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.1;
+}
+
+.tex {
+  margin-top: 14px;
+  font-size: 30px;
+  color: var(--ink);
+  min-height: 44px;
+}
+.tex .katex-display { margin: 0; text-align: left; }
+.tex .katex-display > .katex { text-align: left; }
+
+.fig {
+  position: relative;
+  flex: 1;
+  margin-top: 18px;
+  min-height: 0;
+}
+.fig canvas { position: absolute; left: 0; top: 0; }
+
+.cap {
+  margin-top: 10px;
+  font-size: 26px;
+  color: var(--slate);
+  min-height: 34px;
+}
+.cap b { color: var(--ink); font-weight: 700; }
+
+body.still .slide, body.still .step { transition: none; }
+
+/* revealed one press at a time */
+.step { opacity: 0; transition: opacity 260ms ease; }
+.step.shown { opacity: 1; }
+
+.c-indigo { color: var(--indigo); }
+.c-crimson { color: var(--crimson); }
+.c-green { color: var(--green); }
+.c-gold { color: #9c7d20; }
+.c-plum { color: var(--plum); }
+
+/* title slide */
+.title-slide { justify-content: flex-end; padding-bottom: 96px; }
+.title-slide .fig { position: absolute; inset: 0; margin: 0; }
+.title-slide .words { position: relative; }
+.title-slide .sub { margin-top: 18px; font-size: 30px; color: var(--slate); }
+
+/* part dividers */
+.part h1 { margin-top: 200px; }
+.part .fig { flex: 0 0 300px; margin-top: 70px; }
+
+/* question slides */
+.ask .q { font-size: 34px; line-height: 1.45; margin-top: 34px; max-width: 1300px; }
+.ask .a { font-size: 30px; line-height: 1.5; margin-top: 30px; color: var(--plum); max-width: 1350px; }
+
+/* the closing lists */
+.rows { margin-top: 34px; display: grid; grid-template-columns: 560px 1fr 90px; row-gap: 13px; font-size: 26px; }
+.rows .k { color: var(--ink); }
+.rows .v { color: var(--indigo); }
+.rows .l { color: var(--slate); font-size: 21px; text-align: right; padding-top: 4px; }
+.rows .rule { grid-column: 1 / -1; border-top: 1px solid var(--hair); }
+
+.traps { margin-top: 36px; font-size: 30px; line-height: 1.68; }
+.traps .ne { color: var(--crimson); padding: 0 0.3em; }
+
+/* chrome */
+#foot {
+  position: absolute; left: 84px; right: 84px; bottom: 22px;
+  display: flex; justify-content: space-between;
+  font-size: 17px; color: var(--slate);
+  pointer-events: none;
+}
+#bar { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--indigo); transition: width 260ms ease; }
+#paused { position: absolute; right: 84px; top: 26px; font-size: 17px; color: var(--crimson); letter-spacing: 0.1em; display: none; }
+
+/* the solved mock */
+.part .sub2 { margin-top: 30px; font-size: 30px; color: var(--slate); max-width: 1300px; }
+.mock .mq { margin-top: 14px; font-size: 24px; line-height: 1.45; color: var(--ink); max-width: 1430px; }
+.mock .mq .qp { margin-top: 4px; }
+.mock .lab { color: var(--indigo); font-weight: 700; margin-right: 6px; }
+.mock .fig { margin-top: 10px; }
+.sol .steps { margin-top: 34px; font-size: 27px; line-height: 1.5; max-width: 1430px; }
+.sol .steps .step { margin-bottom: 20px; }
+
+/* solutions: picture on the left, one line per key on the right */
+.sol2 .given { margin-top: 10px; font-size: 23px; color: var(--slate); }
+.sol2 .given b { color: var(--indigo); font-weight: 700; margin-right: 6px; }
+.sol2 .cols { flex: 1; display: flex; gap: 46px; margin-top: 16px; min-height: 0; }
+.sol2 .fig { flex: 0 0 560px; margin-top: 0; }
+.sol2 .lines { flex: 1; font-size: 25px; line-height: 1.38; }
+.sol2 .lines .step { margin-bottom: 10px; transition: opacity 260ms ease, color 260ms ease; }
+.sol2 .lines .step.shown { color: #8b9097; }
+.sol2 .lines .step.current { color: var(--ink); }
+.sol2 .lines .step.shown .lab { color: #8b9097; }
+.sol2 .lines .step.current .lab { color: var(--indigo); }
+.sol2 .lines .katex, .sol .steps .katex { white-space: nowrap; }
+.sol2 .lines .lab { font-weight: 700; margin-right: 8px; }
+.sol2 .d { font-size: 27px; }
+.sol2 .d .katex-display { margin: 2px 0 2px 24px; text-align: left; }
+.sol2 .d .katex-display > .katex { text-align: left; }
+.sol2 .moral { font-style: italic; }
+.sol2 .step.current.moral { color: var(--green); }
+
+/* two columns: the figure, and a narrow column of sentences */
+.split .cols { flex: 1; display: flex; gap: 50px; margin-top: 20px; min-height: 0; }
+.split .fig { flex: 1; margin-top: 0; }
+.split .side { flex: 0 0 450px; font-size: 25px; line-height: 1.45; color: var(--ink); }
+.split .side p { margin-bottom: 18px; }
+.split .side .muted { color: var(--slate); }
+.split .side .tex { font-size: 25px; margin-top: 4px; margin-bottom: 14px; min-height: 0; }
+.split .side .big { display: block; font-size: 64px; font-weight: 700; color: var(--indigo); line-height: 1; margin: 6px 0 4px; }
+.split .side .big.c-crimson { color: var(--crimson); }
+.split .side .big.c-green { color: var(--green); }
+.split .side pre { font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 17px; line-height: 1.42; color: var(--ink);
+  border-left: 3px solid var(--hair); padding-left: 14px; margin: 4px 0 16px; white-space: pre; }
+.who { font-size: 22px; color: var(--slate); font-style: italic; margin-top: 6px; }
+
+/* the closing table */
+.answers { margin-top: 46px; display: grid; grid-template-columns: 330px 1fr 300px; row-gap: 26px; column-gap: 34px; font-size: 29px; align-items: baseline; }
+.answers .n { color: var(--slate); font-style: italic; font-size: 24px; }
+.answers .q { color: var(--ink); }
+.answers .r { color: var(--indigo); font-weight: 700; text-align: right; }
+.answers .rule { grid-column: 1 / -1; border-top: 1px solid var(--hair); }
+
+
+/* ------------------------------------------------------------------------
+   Each section keeps its student's own look. The slides that pose the
+   problem use that student's opening style; the slides that explain it use
+   their content style. The original typefaces come first in each stack. */
+.hl { display: inline-block; padding: 10px 18px; font-weight: 700; margin-top: 6px; }
+
+/* Daniil Coloscov: a white card on a pale blue-grey frame, navy serif */
+.slide[data-theme^="dan"] { background: #edf0f4; font-family: "Source Serif 4", Charter, "Iowan Old Style", Georgia, serif; color: #1f2a3a; }
+.slide[data-theme^="dan"]::before { content: ""; position: absolute; inset: 16px 18px 46px; background: #fff; border-radius: 10px; z-index: -1; }
+.slide[data-theme^="dan"] { z-index: 0; }
+.slide[data-theme^="dan"] h2 { color: #1f3a5f; font-weight: 600; }
+.slide[data-theme^="dan"] .kicker { font-family: Inter, "Helvetica Neue", Arial, sans-serif; font-style: normal; font-size: 15px; letter-spacing: 0.16em; text-transform: uppercase; color: #6b7075; }
+.slide[data-theme^="dan"] .side { color: #1f2a3a; }
+.slide[data-theme^="dan"] .side .muted { color: #6b7075; }
+.slide[data-theme^="dan"] .accent { color: #e07a5f; }
+.slide[data-theme^="dan"] .big { color: #1f3a5f; }
+.slide[data-theme^="dan"] .row { display: grid; grid-template-columns: 110px 1fr; align-items: baseline; margin-bottom: 18px; }
+.slide[data-theme^="dan"] .row .big { font-size: 46px; margin: 0; }
+
+/* Matteo Carrer: forest green and ball yellow; serif headlines, sans text */
+.slide[data-theme^="mat"] { background: #f6f7f2; font-family: Inter, "Helvetica Neue", Arial, sans-serif; color: #1b2a21; }
+.slide[data-theme^="mat"] h2 { font-family: "Source Serif 4", Georgia, serif; font-weight: 500; color: #133c28; }
+.slide[data-theme^="mat"] .kicker { font-style: normal; font-size: 15px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #1e5e3e; }
+.slide[data-theme^="mat"] .side { font-size: 24px; }
+.slide[data-theme^="mat"] .side b { color: #133c28; }
+.slide[data-theme^="mat"] .side .muted { color: #5f6b63; font-size: 21px; }
+.slide[data-theme^="mat"] .hl { background: #133c28; color: #fff; }
+.slide[data-theme^="mat"] .hl .y { color: #d8e729; }
+.slide[data-theme="matDark"] { background: #133c28; color: #f6f7f2; }
+.slide[data-theme="matDark"] h2 { color: #f6f7f2; }
+.slide[data-theme="matDark"] .kicker { color: #d8e729; }
+.slide[data-theme="matDark"] .side, .slide[data-theme="matDark"] .side b { color: #f6f7f2; }
+.slide[data-theme="matDark"] .side .muted { color: #a9bcae; }
+.slide[data-theme="matDark"] .y { color: #d8e729; }
+
+/* Aida Gasanova: cream, navy and orange; few words, big numbers */
+.slide[data-theme^="aida"] { background: #f3efe7; font-family: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif; color: #15212b; }
+.slide[data-theme^="aida"] h2 { font-weight: 600; color: #15212b; }
+.slide[data-theme^="aida"] .kicker { font-style: normal; font-size: 15px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #4e5b66; }
+.slide[data-theme^="aida"] .side .muted { color: #4e5b66; }
+.slide[data-theme^="aida"] .big { color: #e07a45; font-weight: 600; }
+.slide[data-theme^="aida"] .o { color: #e07a45; }
+.slide[data-theme^="aida"] .side pre { font-family: "IBM Plex Mono", Menlo, monospace; border-left-color: #e07a45; }
+.slide[data-theme="aidaDark"] { background: #15212b; color: #f3efe7; }
+.slide[data-theme="aidaDark"] h2 { color: #f3efe7; }
+.slide[data-theme="aidaDark"] .kicker { color: #e07a45; }
+.slide[data-theme="aidaDark"] .side .muted { color: #a9b8c2; }
+.slide .h2sub { font-size: 30px; margin-top: 6px; color: inherit; opacity: 0.75; }
+
+#stage.dark #foot { color: rgba(255,255,255,0.45); }
+#stage.dark #bar { background: rgba(255,255,255,0.6); }
+
+.slide[data-theme$="Dark"] .side { color: inherit; }
+.slide[data-theme$="Dark"] .tex { color: inherit; }
+
+.closing-slide { justify-content: flex-end; padding-bottom: 92px; }
+.closing-slide .fig { position: absolute; left: 0; right: 0; top: 0; height: 650px; margin: 0; }
+.closing-slide .words { position: relative; }
+.closing-slide h2 { margin-top: 6px; }
