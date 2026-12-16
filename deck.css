@@ -238,6 +238,7 @@ body.still .slide, body.still .step { transition: none; }
 .slide[data-theme="aidaDark"] .kicker { color: #e07a45; }
 .slide[data-theme="aidaDark"] .side .muted { color: #a9b8c2; }
 .slide .h2sub { font-size: 30px; margin-top: 6px; color: inherit; opacity: 0.75; }
+.slide .h2sub.step:not(.shown) { opacity: 0; }
 
 #stage.dark #foot { color: rgba(255,255,255,0.45); }
 #stage.dark #bar { background: rgba(255,255,255,0.6); }
@@ -249,3 +250,38 @@ body.still .slide, body.still .step { transition: none; }
 .closing-slide .fig { position: absolute; left: 0; right: 0; top: 0; height: 650px; margin: 0; }
 .closing-slide .words { position: relative; }
 .closing-slide h2 { margin-top: 6px; }
+
+/* Aida's slides are mostly still: one sentence, one number, or the code */
+.slide[data-theme="aidaOrange"] { background: #e07a45; }
+.slide[data-theme="aidaOrange"] .kicker { color: #15212b; }
+.say { justify-content: center; }
+.say .kicker { margin-bottom: 18px; }
+.say h1 { font-size: 80px; font-weight: 600; line-height: 1.12; max-width: 1300px; color: inherit; }
+.say p { font-size: 32px; max-width: 1200px; }
+.say .tex { font-size: 48px; margin: 26px 0 46px; }
+.say .num { font-size: 260px; font-weight: 600; line-height: 1; letter-spacing: -0.03em; margin-bottom: 14px; }
+.say .num.r { font-size: 200px; color: #a84b24; }
+.say .num sup { font-size: 0.42em; vertical-align: 0.95em; line-height: 0; letter-spacing: 0; }
+.slide[data-theme="aidaDark"].say .num { color: #e07a45; }
+.slide[data-theme^="aida"] .side .big.navy { color: #15212b; }
+.slide[data-theme^="aida"] .side .big { font-size: 54px; margin-top: 6px; white-space: nowrap; }
+
+.listing .cols { display: flex; gap: 50px; margin-top: 56px; }
+.listing .code { flex: 1; font-family: "IBM Plex Mono", Menlo, monospace; font-size: 25px; line-height: 1.75; color: #c8d2d9; }
+.listing .code i { font-style: normal; color: #e07a45; }
+.listing .code u { text-decoration: none; color: #5bb5a7; }
+.listing .code span { padding: 5px 10px; margin: 0 -10px; border-radius: 4px; transition: background 260ms ease; }
+.listing .ideas { flex: 0 0 400px; font-size: 24px; line-height: 1.4; color: #a9b8c2; }
+.listing .ideas b { display: block; color: #e07a45; font-size: 30px; font-weight: 600; margin-bottom: 4px; }
+.listing .ideas .step { margin-bottom: 38px; }
+.listing:has(.i1.current) .k1, .listing:has(.i2.current) .k2, .listing:has(.i3.current) .k3 { background: #2f4a60; color: #f3efe7; }
+
+.risk { justify-content: space-between; }
+.risk .three { display: grid; grid-template-columns: 440px 340px 1fr; align-items: end; }
+.risk .three > div { opacity: 1; font-size: 28px; color: #a9b8c2; }
+.risk .three b { display: block; font-weight: 600; font-size: 56px; line-height: 1.15; color: #f3efe7; transition: font-size 260ms ease, color 260ms ease; }
+.risk:not(:has(.current)) .r0 b, .risk .current b { font-size: 170px; color: #e07a45; }
+.risk .long b { font-size: 46px; }
+.risk .long.current b { font-size: 100px; }
+.risk p { font-size: 26px; color: #a9b8c2; margin-bottom: 30px; }
+#stage:has(.slide.on[data-theme="aidaOrange"]) #foot { color: #15212b; }

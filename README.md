@@ -28,11 +28,11 @@ fixed random seed, so it runs the same way every time.
 | File | Contents |
 |---|---|
 | `index.html` | the slides: one `<section class="slide">` each, in order. The text you see is here |
-| `deck.css` | layout, and one style per presenter: `data-theme="dan"`, `"mat"`, `"matDark"`, `"aida"`, `"aidaDark"` on a slide picks it |
-| `js/world.js` | the scenes that pose each question: the title, the message between communities, the tennis court, the infected computers, the family trees, the closing panels |
+| `deck.css` | layout, and one style per presenter: `data-theme="dan"`, `"mat"`, `"matDark"`, `"aida"`, `"aidaDark"`, `"aidaOrange"` on a slide picks it |
+| `js/world.js` | the scenes that pose each question: the title, the message between communities, the tennis court, the closing panels |
 | `js/anim-daniil.js` | Daniil's theory and simulation plots (barbell graph, first-step analysis, crossing times, mixing, batch means) |
 | `js/anim-matteo.js` | Matteo's (the game chain, fundamental matrix, simulation check, the set, amplification, odds) |
-| `js/anim-aida.js` | Aida's (extinction root, survival curve, start risk, saturation, patching) |
+| `js/anim-aida.js` | Aida's (the opening tree, two runs of the simulation, the survival curve, the limits of the model, the worm at m = 1 and m = 2.56); most of these slides are still |
 | `js/deck.js` | the engine: slide navigation, colours, `RNG` (seeded random numbers), `Plot` (axes, lines, points), `text` |
 | `vendor/katex` | KaTeX, which typesets the formulas (MIT licence) |
 

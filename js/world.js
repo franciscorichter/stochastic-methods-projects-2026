@@ -221,101 +221,6 @@ register('rally', (v) => {
   };
 });
 
-// ----------------------------------- Aida 1: one infected computer, twice
-register('outbreak', (v) => {
-  const m = 2.56, cols = 13, rows = 9, half = v.W / 2;
-  function machines(seed) {
-    const r = RNG(seed), M = [];
-    for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++)
-      M.push({ x: 26 + (i + 0.5 + 0.4 * (r.u() - 0.5)) * (half - 60) / cols, y: 20 + (j + 0.5 + 0.4 * (r.u() - 0.5)) * (v.H - 100) / rows });
-    return M;
-  }
-  function run(seed, M) {
-    const r = RNG(seed), inf = new Array(M.length).fill(-1), start = Math.floor(cols / 2) * rows + Math.floor(rows / 2), gens = [[{ i: start, p: -1 }]];
-    inf[start] = 0;
-    for (let n = 1; n <= 8; n++) {
-      const next = [];
-      for (const nd of gens[n - 1]) {
-        const c = r.pois(m), me = M[nd.i];
-        const cand = M.map((q, j) => [j, (q.x - me.x) ** 2 + (q.y - me.y) ** 2 + 16000 * r.u()]).filter(([j]) => inf[j] < 0).sort((a, b) => a[1] - b[1]);
-        for (let k = 0; k < c && k < cand.length; k++) { inf[cand[k][0]] = n; next.push({ i: cand[k][0], p: nd.i }); }
-      }
-      if (!next.length) break;
-      gens.push(next);
-    }
-    return gens;
-  }
-  let M, die, boom;
-  return {
-    reset() {
-      M = machines(1);
-      for (let s = 1; ; s++) { const g = run(s, M); if (g.length >= 3 && g.length <= 4) { die = g; break; } }
-      for (let s = 100; ; s++) { const g = run(s, M); if (g.length >= 7 && g.reduce((a, x) => a + x.length, 0) > 90) { boom = g; break; } }
-    },
-    frame(t) {
-      const g = v.g, gn = Math.floor(t / 1.0);
-      const panel = (gens, ox, label) => {
-        const shown = Math.min(gens.length, gn + 1), done = gn + 1 > gens.length;
-        const infected = new Set(); for (let n = 0; n < shown; n++) for (const nd of gens[n]) infected.add(nd.i);
-        for (let n = 1; n < shown; n++) for (const nd of gens[n]) {
-          const a = M[nd.p], b = M[nd.i], fade = n === shown - 1 && !done ? ease((t - gn) * 1.4) : 1;
-          branch(g, ox + a.x, a.y, ox + lerp(a.x, b.x, fade), lerp(a.y, b.y, fade), rgba('#e07a45', 0.7), 1.5);
-        }
-        for (let j = 0; j < M.length; j++) {
-          const on = infected.has(j);
-          monitor(g, ox + M[j].x, M[j].y, 17, on ? '#e07a45' : '#1c2b37', on ? '#e9a27a' : '#4e5b66', on ? '#e07a45' : null);
-        }
-        if (done && gens === die) { const last = gens[gens.length - 1]; for (const nd of last) cross(g, ox + M[nd.i].x + 12, M[nd.i].y - 10, 5, '#a9b8c2'); }
-        text(g, `generation ${Math.min(gn, gens.length - 1)} · ${infected.size} infected`, ox + half / 2 - 16, v.H - 44, { size: 22, al: 'center', c: '#f3efe7' });
-        if (done) text(g, label, ox + half / 2 - 16, v.H - 14, { size: 22, al: 'center', c: gens === die ? '#a9b8c2' : '#e07a45', st: 'italic' });
-      };
-      panel(die, 0, 'died out on its own');
-      panel(boom, half, 'an outbreak');
-    },
-  };
-});
-
-// ------------------------------------- Aida 2: sixty families at m = 2
-register('families', (v) => {
-  const m = 2, NF = 60, cols = 10, rows = 6, GEN = 5, cw = v.W / cols, ch = (v.H - 70) / rows;
-  const qn = (() => { let s = 0; for (let i = 0; i < GEN; i++) s = Math.exp(m * (s - 1)); return s; })();
-  let fam;
-  function build(seed) {
-    const r = RNG(seed); fam = [];
-    for (let f = 0; f < NF; f++) {
-      const gens = [[{ y: 0.5, p: -1 }]];
-      for (let n = 1; n <= GEN; n++) {
-        const next = [];
-        gens[n - 1].forEach((nd, i) => { const c = r.pois(m); for (let j = 0; j < c; j++) next.push({ p: i }); });
-        if (!next.length) { gens.push([]); break; }
-        const draw = next.slice(0, 9); draw.forEach((nd, i) => { nd.y = (i + 0.5) / draw.length; });
-        gens.push(draw);
-      }
-      fam.push({ gens, diedAt: gens[gens.length - 1].length ? -1 : gens.length - 1 });
-    }
-  }
-  return {
-    reset() { for (let seed = 1; ; seed++) { build(seed); if (Math.abs(fam.filter((F) => F.diedAt >= 0).length - qn * NF) <= 1) break; } },
-    frame(t) {
-      const g = v.g, gn = Math.min(GEN, Math.floor(t / 0.8));
-      let dead = 0;
-      fam.forEach((F, f) => {
-        const ox = (f % cols) * cw + 8, oy = Math.floor(f / cols) * ch + 6, w = cw - 22, h = ch - 18;
-        const isDead = F.diedAt >= 0 && F.diedAt <= gn; if (isDead) dead++;
-        const c = isDead ? '#a9b8c2' : '#e07a45';
-        const X = (n) => ox + n / GEN * w, Y = (nd) => oy + nd.y * h;
-        const upto = Math.min(gn, F.gens.length - 1);
-        for (let n = 1; n <= upto; n++) for (const nd of F.gens[n]) { const par = F.gens[n - 1][nd.p]; if (par) branch(g, X(n - 1), Y(par), X(n), Y(nd), c, 1.2); }
-        for (let n = 0; n <= upto; n++) for (const nd of F.gens[n]) { g.fillStyle = c; g.beginPath(); g.arc(X(n), Y(nd), n ? 1.8 : 3.5, 0, 2 * Math.PI); g.fill(); }
-        if (isDead) { const lastG = F.gens[F.diedAt - 1]; const nd = lastG[lastG.length - 1]; cross(g, X(F.diedAt - 1) + 8, Y(nd), 4, '#4e5b66'); }
-      });
-      text(g, `${dead}`, 8, v.H - 30, { size: 40, c: '#15212b', st: '600' });
-      text(g, `of ${NF} families have died out by generation ${gn}`, 62, v.H - 28, { size: 22, c: '#4e5b66' });
-      text(g, `theory: ${(100 * qn).toFixed(0)}% by generation ${GEN}, 20.3% eventually`, v.W - 8, v.H - 28, { size: 19, al: 'right', c: '#4e5b66', st: 'italic' });
-    },
-  };
-});
-
 // ----------------------------------------------------------- closing slide
 // Three panels, each in its student's own look: the scene that posed the question, the
 // question, and the answer in large type.
@@ -333,7 +238,7 @@ register('closingThree', (v) => {
     { name: 'Matteo Carrer', face: 'mat', bg: '#133c28', edge: '#133c28', ink: '#f6f7f2', muted: '#a9bcae', hot: '#d8e729', acc: '#d8e729',
       q: 'If you win 55% of the points, how often do you win the game?', a: '62.3%', unit: 'of games', sub: '81.5% of sets' },
     { name: 'Aida Gasanova', face: 'aida', bg: '#15212b', edge: '#15212b', ink: '#f3efe7', muted: '#a9b8c2', hot: '#e07a45', acc: '#5bb5a7',
-      q: 'How many children for a 90% chance of an outbreak?', a: '2.56', unit: 'children', sub: '61% of machines patched stops the worm' },
+      q: 'How many children for a 90% chance of an outbreak?', a: '2.56', unit: 'children', sub: 'simulated: 2.552 ± 0.008' },
   ];
   let r, cur, prev, prog, tw, tree;
   return {

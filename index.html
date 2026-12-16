@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A message, a tennis game, a computer worm · Stochastic Methods</title>
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
-<link rel="stylesheet" href="deck.css?v=2">
+<link rel="stylesheet" href="deck.css?v=3">
 <script src="vendor/katex/katex.min.js"></script>
-<script src="js/deck.js?v=2"></script>
-<script src="js/world.js?v=2"></script>
-<script src="js/anim-daniil.js?v=2"></script>
-<script src="js/anim-matteo.js?v=2"></script>
-<script src="js/anim-aida.js?v=2"></script>
+<script src="js/deck.js?v=3"></script>
+<script src="js/world.js?v=3"></script>
+<script src="js/anim-daniil.js?v=3"></script>
+<script src="js/anim-matteo.js?v=3"></script>
+<script src="js/anim-aida.js?v=3"></script>
 </head>
 <body>
 <div id="stage">
@@ -210,92 +210,112 @@
 </section>
 
 <!-- ========================================================= Aida Gasanova -->
-<section class="slide split" data-theme="aidaDark" data-part="Aida Gasanova · will the chain survive its start?">
-  <div class="kicker">Will the chain survive its start?</div>
+<section class="slide " data-theme="aidaDark" data-part="Aida Gasanova · will the chain survive its start?">
   <h2>One infected computer</h2>
-  <div class="h2sub">An outbreak, or will the worm die out on its own?</div>
-  <div class="cols">
-    <div class="fig" data-anim="outbreak"></div>
-    <div class="side">
-      <p>Each infected machine infects Poisson(<span class="m">m</span>) others.</p>
-      <p class="muted">Same <span class="m">m=2.56</span>, two runs.</p>
-    </div>
-  </div>
+  <i class="step"></i><i class="step"></i>
+  <div class="h2sub step">An outbreak, or will the worm die out on its own?</div>
+  <div class="fig" data-anim="wormTree"></div>
 </section>
 
-<section class="slide split" data-theme="aida" data-part="Aida Gasanova · will the chain survive its start?">
-  <div class="kicker">Even at m = 2</div>
-  <h2>One family in five dies out</h2>
-  <div class="cols">
-    <div class="fig" data-anim="families"></div>
-    <div class="side">
-      <p class="muted">Sixty families, two children each on average.</p>
-      <p class="step">How many children, on average, give a family a 90% chance to survive?<span class="big">2.56</span></p>
-    </div>
-  </div>
+<section class="slide say" data-theme="aida" data-part="Aida Gasanova · will the chain survive its start?">
+  <div class="kicker">The question</div>
+  <h1>How many children, on average, give a family a 90% chance to survive?</h1>
 </section>
 
-<section class="slide split" data-theme="aida" data-part="Aida Gasanova · will the chain survive its start?">
+<section class="slide say" data-theme="aida" data-part="Aida Gasanova · will the chain survive its start?">
   <div class="kicker">Theory</div>
-  <h2>Extinction is the smallest root</h2>
+  <p>The extinction probability <span class="m">q</span> is the smallest root of</p>
+  <div class="tex">q=e^{m(q-1)}</div>
+  <div class="step">
+  <p>Survival with probability 0.9 means <span class="m">q=0.1</span>, so</p>
+  <div class="tex">m^\ast=\frac{\ln 10}{0.9}\approx 2.558</div>
+  </div>
+</section>
+
+<section class="slide say" data-theme="aidaOrange" data-part="Aida Gasanova · will the chain survive its start?">
+  <div class="num">2.56</div>
+  <p>children per individual, on average</p>
+</section>
+
+<section class="slide " data-theme="aidaDark" data-part="Aida Gasanova · will the chain survive its start?">
+  <h2>One tree, one run</h2>
+  <div class="fig" data-anim="oneRun"></div>
+</section>
+
+<section class="slide listing" data-theme="aidaDark" data-part="Aida Gasanova · will the chain survive its start?">
+  <h2>One tree, one run</h2>
   <div class="cols">
-    <div class="fig" data-anim="cobweb"></div>
-    <div class="side">
-      <div class="tex">q=e^{m(q-1)}</div>
-      <p class="muted">Survive with probability 0.9: <span class="m">q=0.1</span>.</p>
-      <div class="tex">m^\ast=\frac{\ln 10}{0.9}\approx 2.558</div>
+<pre class="code">rng = np.random.default_rng(<i>20261201</i>)
+m, cap, R = <i>2.56</i>, <i>1000</i>, <i>20_000</i>
+
+<u>def</u> simulate_one_population():
+    population = 1
+    <span class="k2"><u>while</u> <i>0</i> &lt; population &lt; cap:</span>
+        <span class="k1">population = rng.poisson(m * population)</span>
+    <span class="k2"><u>return</u> int(population &gt;= cap)</span>
+
+<span class="k3">outcomes = [simulate_one_population() <u>for</u> _ <u>in</u> range(R)]</span>
+<span class="k3">theta_hat = sum(outcomes) / R</span>
+<span class="k3">se = math.sqrt(theta_hat * (1 - theta_hat) / R)</span></pre>
+    <div class="ideas">
+      <div class="step i1"><b>1 · Roll</b>A sum of Poissons is Poisson: one line per generation</div>
+      <div class="step i2"><b>2 · Stop</b>0: extinct, 1000: survived</div>
+      <div class="step i3"><b>3 · Count</b>Share of survivors and its standard error</div>
     </div>
   </div>
 </section>
 
+<section class="slide say" data-theme="aida" data-part="Aida Gasanova · will the chain survive its start?">
+  <div class="kicker">Why a cap of 1000 is enough</div>
+  <div class="step"><div class="num r">10<sup>−84</sup></div>
+  <p>chance that a family of a thousand still dies out</p></div>
+</section>
+
 <section class="slide split" data-theme="aida" data-part="Aida Gasanova · will the chain survive its start?">
-  <div class="kicker">One tree, one run</div>
   <h2>The simulation lands on the theory</h2>
   <div class="cols">
-    <div class="fig" data-anim="survivalSim"></div>
+    <div class="fig" data-anim="landing"></div>
     <div class="side">
-<pre>population = 1
-while 0 &lt; population &lt; cap:
-    population = rng.poisson(m * population)
-return population &gt;= cap</pre>
-      <p class="step">Simulated <span class="o">2.552 ± 0.008</span><br>theory 2.558</p>
+      <p class="muted">Theory<span class="big navy">2.558</span></p>
+      <p class="muted step">Simulation<span class="big">2.552 ± 0.008</span></p>
     </div>
   </div>
 </section>
 
-<section class="slide split" data-theme="aida" data-part="Aida Gasanova · will the chain survive its start?">
+<section class="slide say" data-theme="aidaOrange" data-part="Aida Gasanova · will the chain survive its start?">
   <div class="kicker">The key idea</div>
-  <h2>What matters is whether the chain survives the start</h2>
-  <div class="cols">
-    <div class="fig" data-anim="startRisk"></div>
-    <div class="side">
-      <p>A family dies out only if every branch ends.</p>
-      <p><span class="big">77%</span>of extinctions: the founder has no children.</p>
-    </div>
-  </div>
+  <h1>What matters is not whether the chain grows on average, but whether it survives the start.</h1>
 </section>
 
-<section class="slide split" data-theme="aida" data-part="Aida Gasanova · will the chain survive its start?">
+<section class="slide risk" data-theme="aidaDark" data-part="Aida Gasanova · will the chain survive its start?">
+  <div class="kicker">Risk of dying out at <span style="text-transform:none">m</span> = 2.56</div>
+  <div class="three">
+    <div class="r0"><b>10%</b>1 individual</div>
+    <div class="step"><b>1%</b>2 individuals</div>
+    <div class="step long"><b>0.00000001%</b>10 individuals</div>
+  </div>
+  <p>A family dies out only if every one of its branches ends</p>
+</section>
+
+<section class="slide say" data-theme="aida" data-part="Aida Gasanova · will the chain survive its start?">
+  <div class="kicker">The most dangerous moment</div>
+  <div class="num r">8 in 10</div>
+  <p>of the families that die out end at the first step: the founder has no children (77%)</p>
+</section>
+
+<section class="slide " data-theme="aida" data-part="Aida Gasanova · will the chain survive its start?">
   <div class="kicker">Limitation</div>
   <h2>The model is about the start</h2>
-  <div class="cols">
-    <div class="fig" data-anim="saturation"></div>
-    <div class="side">
-      <p>Then saturation: contacts hit machines already infected, and the effective <span class="m">m</span> drops.</p>
-    </div>
-  </div>
+  <div class="fig" data-anim="startSketch"></div>
 </section>
 
-<section class="slide split" data-theme="aidaDark" data-part="Aida Gasanova · will the chain survive its start?">
-  <div class="kicker">Defence</div>
-  <h2>61% of machines patched, and the worm cannot take off</h2>
-  <div class="cols">
-    <div class="fig" data-anim="patch"></div>
-    <div class="side">
-      <div class="tex">v\ \ge\ 1-\frac{1}{m^\ast}\approx 0.61</div>
-      <p class="muted">Each infected machine then passes it on to at most one other, on average.</p>
-    </div>
-  </div>
+<section class="slide " data-theme="aidaDark" data-part="Aida Gasanova · will the chain survive its start?">
+  <h2>Back to the worm</h2>
+  <div class="fig" data-anim="twoWorms"></div>
+</section>
+
+<section class="slide say" data-theme="aidaDark" data-part="Aida Gasanova · will the chain survive its start?">
+  <div class="num">2.56</div>
 </section>
 
 <!-- ================================================================ close -->
