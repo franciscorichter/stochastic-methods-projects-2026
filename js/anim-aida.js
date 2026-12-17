@@ -1,6 +1,6 @@
 // Aida Gasanova -- will the chain survive its start? A Galton-Watson process
 // with Poisson(m) offspring. Most slides of this section are still; wormTree
-// follows the steps, startSketch does not move, and oneRun, landing and
+// follows the steps, and oneRun, landing and
 // twoWorms play once and stop.
 
 const extQ = (m, n = 4000) => { if (m <= 1) return 1; let s = 0; for (let i = 0; i < n; i++) s = Math.exp(m * (s - 1)); return s; };
@@ -120,26 +120,6 @@ register('landing', (v) => {
       });
       const u = ease((t - 0.6 - ms.length * 0.22 - 0.4) / 0.5);
       if (u > 0) { const g = v.g; g.save(); g.globalAlpha = u; g.strokeStyle = teal; g.lineWidth = 3; g.beginPath(); g.arc(P.X(ms0), P.Y(0.9), 17, 0, 2 * Math.PI); g.stroke(); g.restore(); }
-    },
-  };
-});
-
-// ------------------------------- where the branching model stops: a sketch
-register('startSketch', (v) => {
-  const P = new Plot(v.g, { x: 30, y: 20, w: v.W - 60, h: v.H - 80 }, [0, 10], [0, 1.1]);
-  const S = (x) => 1 / (1 + Math.exp(-1.5 * (x - 5))), E = (x) => Math.exp(1.5 * (x - 5));
-  return {
-    reset() {},
-    frame() {
-      P.rect(0, 4, 0, 1.1, { fill: rgba('#e07a45', 0.12) });
-      P.fn(E, 0, 5.06, { c: '#a84b24', w: 2.5, dash: [8, 6] });
-      P.fn(S, 4, 10, { c: COL.ink, w: 4 });
-      P.fn(S, 0, 4, { c: '#e07a45', w: 6 });
-      P.axes({ noY: true });
-      P.label('The start: where the model works', 0.2, 0.62, { size: 28, c: '#a84b24', st: '600' });
-      P.label('Then saturation: contacts hit machines', 6.2, 0.5, { size: 25, c: COL.slate });
-      P.label('already infected, and the effective m drops', 6.2, 0.43, { size: 25, c: COL.slate });
-      P.label('time →', 10, 0, { al: 'right', dy: 26, size: 22, c: COL.slate });
     },
   };
 });

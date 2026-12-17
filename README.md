@@ -32,7 +32,7 @@ fixed random seed, so it runs the same way every time.
 | `js/world.js` | the scenes that pose each question: the title, the message between communities, the tennis court, the closing panels |
 | `js/anim-daniil.js` | Daniil's theory and simulation plots (barbell graph, first-step analysis, crossing times, mixing, batch means) |
 | `js/anim-matteo.js` | Matteo's (the game chain, fundamental matrix, simulation check, the set, amplification, odds) |
-| `js/anim-aida.js` | Aida's (the opening tree, two runs of the simulation, the survival curve, the limits of the model, the worm at m = 1 and m = 2.56); most of these slides are still |
+| `js/anim-aida.js` | Aida's (the opening tree, two runs of the simulation, the survival curve, the worm at m = 1 and m = 2.56); most of these slides are still |
 | `js/deck.js` | the engine: slide navigation, colours, `RNG` (seeded random numbers), `Plot` (axes, lines, points), `text` |
 | `vendor/katex` | KaTeX, which typesets the formulas (MIT licence) |
 
